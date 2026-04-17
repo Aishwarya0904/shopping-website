@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fashion Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🛍️ Fashion Store</h1>
+
+    <nav>
+        <a href="#" onclick="filterCategory('Men')">Men</a>
+        <a href="#" onclick="filterCategory('Women')">Women</a>
+        <a href="#" onclick="filterCategory('Kids')">Kids</a>
+    </nav>
+
+    <input type="text" id="search" placeholder="Search..." onkeyup="searchProducts()">
+
+    <button onclick="toggleMode()">🌙</button>
+
+    <div>
+        ❤️ <span id="wishlist-count">0</span>
+        🛒 <span id="cart-count">0</span>
+    </div>
+
+    <div id="user-info"></div>
+</header>
+
+<!-- Slider -->
+<div class="slider">
+    <img id="slide" src="https://via.placeholder.com/1200x400?text=Sale">
+</div>
+
+<!-- Filters -->
+<div class="filters">
+    <select onchange="filterPrice(this.value)">
+        <option value="All">All Prices</option>
+        <option value="1000">Below ₹1000</option>
+        <option value="2000">Below ₹2000</option>
+    </select>
+</div>
+
+<!-- Products -->
+<section id="product-list" class="products"></section>
+
+<!-- Cart -->
+<div class="cart-box" id="cart-box">
+    <h2>Cart</h2>
+    <ul id="cart-items"></ul>
+    <button onclick="checkout()">Checkout</button>
+</div>
+
+<script src="products.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
